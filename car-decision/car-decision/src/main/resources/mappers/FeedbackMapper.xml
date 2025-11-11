@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.szz.cardecision.mapper.FeedbackMapper">
+
+    <resultMap id="FeedbackResultMap" type="com.szz.cardecision.entity.Feedback">
+        <id property="id" column="id" />
+        <result property="consultationId" column="consultation_id" />
+        <result property="userId" column="user_id" />
+        <result property="rating" column="rating" />
+        <result property="comment" column="comment" />
+        <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.szz.cardecision.entity.Feedback" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO feedbacks (consultation_id, user_id, rating, comment, created_at)
+        VALUES (#{consultationId}, #{userId}, #{rating}, #{comment}, #{createdAt})
+    </insert>
+
+    <select id="findByConsultationId" parameterType="long" resultMap="FeedbackResultMap">
+        SELECT id, consultation_id, user_id, rating, comment, created_at
+        FROM feedbacks
+        WHERE consultation_id = #{consultationId}
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

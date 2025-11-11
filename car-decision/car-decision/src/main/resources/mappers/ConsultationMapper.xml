@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.szz.cardecision.mapper.ConsultationMapper">
+
+    <resultMap id="ConsultationResultMap" type="com.szz.cardecision.entity.Consultation">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="budgetMin" column="budget_min" />
+        <result property="budgetMax" column="budget_max" />
+        <result property="bodyType" column="body_type" />
+        <result property="scenes" column="scenes" />
+        <result property="fuelType" column="fuel_type" />
+        <result property="brandPreference" column="brand_preference" />
+        <result property="resultText" column="result_text" />
+        <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="ConsultationColumns">id, user_id, budget_min, budget_max, body_type, scenes, fuel_type, brand_preference, result_text, created_at</sql>
+
+    <insert id="insert" parameterType="com.szz.cardecision.entity.Consultation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultations (user_id, budget_min, budget_max, body_type, scenes, fuel_type, brand_preference, result_text, created_at)
+        VALUES (#{userId}, #{budgetMin}, #{budgetMax}, #{bodyType}, #{scenes}, #{fuelType}, #{brandPreference}, #{resultText}, #{createdAt})
+    </insert>
+
+    <update id="update" parameterType="com.szz.cardecision.entity.Consultation">
+        UPDATE consultations
+        SET budget_min = #{budgetMin},
+            budget_max = #{budgetMax},
+            body_type = #{bodyType},
+            scenes = #{scenes},
+            fuel_type = #{fuelType},
+            brand_preference = #{brandPreference},
+            result_text = #{resultText}
+        WHERE id = #{id}
+    </update>
+
+    <select id="findById" parameterType="long" resultMap="ConsultationResultMap">
+        SELECT <include refid="ConsultationColumns"/>
+        FROM consultations
+        WHERE id = #{id}
+        LIMIT 1
+    </select>
+
+    <select id="findByUserIdOrderByCreatedAtDesc" parameterType="long" resultMap="ConsultationResultMap">
+        SELECT <include refid="ConsultationColumns"/>
+        FROM consultations
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findAll" resultMap="ConsultationResultMap">
+        SELECT <include refid="ConsultationColumns"/>
+        FROM consultations
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

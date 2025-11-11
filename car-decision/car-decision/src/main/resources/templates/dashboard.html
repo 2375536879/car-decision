@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>控制台 - 购车咨询</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>欢迎，<span th:text="${user.name} ?: ${user.username}"></span></h1>
+    <p>积分：<strong th:text="${user.points}">0</strong></p>
+    <div class="nav">
+        <a class="btn" href="/consult/new">发起购车咨询</a>
+        <a class="btn" href="/consult/history">查看咨询记录</a>
+        <a class="btn" href="/logout">退出登录</a>
+    </div>
+    <hr/>
+    <h3>快速开始</h3>
+    <ul>
+        <li>点击“发起购车咨询”，填写预算、使用场景与偏好。</li>
+        <li>系统将综合多模型生成建议，清晰展示对比与规划。</li>
+        <li>记录会保存，方便后续查看与再次咨询。</li>
+    </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>购车意向咨询系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>购车意向咨询系统</h1>
+    <p>使用大语言模型为您提供个性化、智能化的购车建议与决策支持。</p>
+    <ul>
+        <li>注册后填写基本信息，快速开始咨询。</li>
+        <li>发起多次咨询，查看历史记录与详细分析。</li>
+        <li>支持多模型（阿里巴巴百炼、智谱 GLM）组合建议。</li>
+    </ul>
+    <div class="actions">
+        <a href="/register" class="btn">注册</a>
+        <a href="/login" class="btn">登录</a>
+    </div>
+</div>
+</body>
+<style>
+.container { max-width: 860px; margin: 40px auto; font-family: system-ui, sans-serif; }
+.btn { display:inline-block; padding:10px 16px; margin-right:10px; background:#2d7ef7; color:#fff; text-decoration:none; border-radius:4px; }
+</style>
+</html>

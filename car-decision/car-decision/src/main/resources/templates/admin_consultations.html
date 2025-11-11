@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>咨询记录管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>咨询记录管理</h1>
+    <a class="btn" href="/admin">返回管理员控制台</a>
+    <table class="table">
+        <thead><tr><th>ID</th><th>用户ID</th><th>时间</th><th>预算</th><th>类型</th><th>场景</th><th>燃料</th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${items}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.userId}"></td>
+            <td th:text="${#temporals.format(c.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${c.budgetMin} + '-' + ${c.budgetMax}"></td>
+            <td th:text="${c.bodyType}"></td>
+            <td th:text="${c.scenes}"></td>
+            <td th:text="${c.fuelType}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

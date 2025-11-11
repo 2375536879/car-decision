@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.szz.cardecision.mapper.GiftMapper">
+
+    <resultMap id="GiftResultMap" type="com.szz.cardecision.entity.Gift">
+        <id property="id" column="id" />
+        <result property="name" column="name" />
+        <result property="description" column="description" />
+        <result property="costPoints" column="cost_points" />
+        <result property="stock" column="stock" />
+        <result property="active" column="active" />
+    </resultMap>
+
+    <select id="findAllActive" resultMap="GiftResultMap">
+        SELECT id, name, description, cost_points, stock, active
+        FROM gifts
+        WHERE active = 1 AND stock > 0
+        ORDER BY cost_points ASC
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="GiftResultMap">
+        SELECT id, name, description, cost_points, stock, active
+        FROM gifts
+        WHERE id = #{id}
+        LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.szz.cardecision.entity.Gift" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO gifts (name, description, cost_points, stock, active)
+        VALUES (#{name}, #{description}, #{costPoints}, #{stock}, #{active})
+    </insert>
+
+    <update id="update" parameterType="com.szz.cardecision.entity.Gift">
+        UPDATE gifts
+        SET name = #{name}, description = #{description}, cost_points = #{costPoints}, stock = #{stock}, active = #{active}
+        WHERE id = #{id}
+    </update>
+
+</mapper>
